@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "workspace.library": [
+    "/home/bmonteiro/Games/battlenet/drive_c/Program Files (x86)/World of Warcraft/_forever_/BlizzardInterfaceCode/Interface/AddOns"
+  ],
+  "workspace.ignoreDir": [
+    ".vscode",
+    "BrexUI/Libs",
+    "spec"
+  ],
+  "workspace.checkThirdParty": false,
+  "workspace.maxPreload": 20000,
+  "workspace.preloadFileSize": 2000,
+  "diagnostics.globals": [
+    "BrexUIDB",
+    "BrexUILog",
+    "BrexUI_OnAddonCompartmentClick",
+    "BrexUI_RunTests",
+    "BrexUIMinimapButton",
+    "SLASH_BRUI1",
+    "CANCEL",
+    "GetMinimapShape",
+    "RELOADUI",
+    "SETTINGS"
+  ],
+  "diagnostics.disable": [
+    "lowercase-global"
+  ]
+}

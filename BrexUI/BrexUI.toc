@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Brex UI
+## Notes: Brex's UI suite: one addon, one settings page and one /bui command for all its modules.
+## Category: User Interface
+## IconTexture: Interface\AddOns\BrexUI\Media\Icon
+## Author: brinuz
+## Version: 0.1.0
+## X-License: GPL-3.0-or-later
