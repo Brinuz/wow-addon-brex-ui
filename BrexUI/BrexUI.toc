@@ -5,4 +5,12 @@
 ## IconTexture: Interface\AddOns\BrexUI\Media\Icon
 ## Author: brinuz
 ## Version: 0.1.0
+## SavedVariables: BrexUIDB, BrexUILog
 ## X-License: GPL-3.0-or-later
+
+Core/Namespace.lua
+Shared/Secret.lua
+Core/Log.lua
+Core/Events.lua
+Core/Callbacks.lua
+Core/DB.lua

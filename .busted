@@ -1,0 +1,7 @@
+return {
+	_all = {
+		lua = "lua-5.1",
+		ROOT = { "spec" },
+		pattern = "_spec",
+	},
+}
