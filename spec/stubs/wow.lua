@@ -170,6 +170,9 @@ wow.CORE = {
 	"Core/Events.lua",
 	"Core/Callbacks.lua",
 	"Core/DB.lua",
+	"Core/Modules.lua",
+	"Core/Slash.lua",
+	"Core/OldAddons.lua",
 }
 
 -- Resets the stubs and loads the given files (the core by default) into ns, a new namespace by default.

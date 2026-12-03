@@ -14,3 +14,6 @@ Core/Log.lua
 Core/Events.lua
 Core/Callbacks.lua
 Core/DB.lua
+Core/Modules.lua
+Core/Slash.lua
+Core/OldAddons.lua
