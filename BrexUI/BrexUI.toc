@@ -17,3 +17,7 @@ Core/DB.lua
 Core/Modules.lua
 Core/Slash.lua
 Core/OldAddons.lua
+
+Shared/Combat.lua
+Shared/Timer.lua
+Shared/Preview.lua
