@@ -91,10 +91,27 @@ function wow.reset()
 	_G.UnitLevel = function()
 		return 60
 	end
+	wow.player = "Brex"
 	_G.UnitName = function()
-		return "Brex"
+		return wow.player
 	end
+	_G.GetNormalizedRealmName = function()
+		return "Realm"
+	end
+	wow.editModeLayouts = {}
+	_G.C_EditMode = {
+		GetLayouts = function()
+			return { layouts = wow.editModeLayouts, activeLayout = 1 }
+		end,
+	}
+	_G.Enum = { EditModeLayoutType = { Preset = 0, Account = 1, Character = 2 } }
 	_G.CreateFrame = NewFrame
+	_G.wipe = function(t)
+		for k in pairs(t) do
+			t[k] = nil
+		end
+		return t
+	end
 	_G.CopyTable = DeepCopy
 	_G.Mixin = function(object, ...)
 		for i = 1, select("#", ...) do
@@ -178,6 +195,11 @@ wow.CORE = {
 -- Resets the stubs and loads the given files (the core by default) into ns, a new namespace by default.
 function wow.load(files, ns)
 	wow.reset()
+	return wow.run(files, ns)
+end
+
+-- Loads the files without resetting, for specs that stub more of the API first.
+function wow.run(files, ns)
 	ns = ns or {}
 	for _, file in ipairs(files or wow.CORE) do
 		local chunk = assert(loadfile("BrexUI/" .. file))

@@ -122,4 +122,75 @@ describe("Edit Mode wrapper", function()
 
 		assert.is_nil(ns.db.layouts.Old)
 	end)
+
+	it("resets a frame to its default in the active layout only", function()
+		ns.db.layouts.Modern = { bar = at("TOP", 5, -5), other = at("LEFT", 1, 1) }
+		ns.db.layouts.Classic = { bar = at("RIGHT", 1, 2) }
+		ns.EditMode:Register(frame, "bar", DEFAULT, "Bar")
+
+		ns.EditMode:Reset("bar")
+
+		assert.same(DEFAULT, frame.point)
+		assert.same({ other = at("LEFT", 1, 1) }, ns.db.layouts.Modern)
+		assert.same({ bar = at("RIGHT", 1, 2) }, ns.db.layouts.Classic)
+	end)
+
+	it("describes the active layout and the frame's saved position", function()
+		ns.db.layouts.Modern = { bar = at("TOP", 5, -5) }
+
+		local key, saved = ns.EditMode:Describe("bar")
+
+		assert.equal("Modern", key)
+		assert.same(at("TOP", 5, -5), saved)
+	end)
+
+	describe("Character layouts", function()
+		local CHARACTER, ACCOUNT = Enum.EditModeLayoutType.Character, Enum.EditModeLayoutType.Account
+
+		before_each(function()
+			wow.editModeLayouts = {
+				{ layoutName = "Main", layoutType = CHARACTER },
+				{ layoutName = "Shared", layoutType = ACCOUNT },
+			}
+		end)
+
+		it("keep their positions per character, Account layouts by name", function()
+			ns.EditMode:Register(frame, "bar", DEFAULT, "Bar")
+
+			lib.positionCallbacks[frame](frame, "Main", "LEFT", 10, 20)
+			lib.positionCallbacks[frame](frame, "Shared", "TOP", 1, 2)
+
+			assert.same({ bar = at("LEFT", 10, 20) }, ns.db.layouts["Main@Brex-Realm"])
+			assert.same({ bar = at("TOP", 1, 2) }, ns.db.layouts.Shared)
+			assert.is_nil(ns.db.layouts.Main)
+		end)
+
+		it("don't share positions with another character's layout of the same name", function()
+			ns.db.layouts["Main@Other-Realm"] = { bar = at("RIGHT", 9, 9) }
+			ns.EditMode:Register(frame, "bar", DEFAULT, "Bar")
+
+			lib.callbacks.layout("Main")
+
+			assert.same(DEFAULT, frame.point)
+		end)
+
+		it("are copied, renamed and deleted under their character's key", function()
+			ns.db.layouts["Main@Brex-Realm"] = { bar = at("LEFT", 10, 20) }
+			ns.db.layouts["Main@Other-Realm"] = { bar = at("RIGHT", 9, 9) }
+
+			table.insert(wow.editModeLayouts, { layoutName = "Copy", layoutType = ACCOUNT })
+			lib.callbacks.create("Copy", 3, "Main")
+			assert.same({ bar = at("LEFT", 10, 20) }, ns.db.layouts.Copy)
+
+			wow.editModeLayouts[1].layoutName = "Renamed"
+			lib.callbacks.rename("Main", "Renamed")
+			assert.is_nil(ns.db.layouts["Main@Brex-Realm"])
+			assert.same({ bar = at("LEFT", 10, 20) }, ns.db.layouts["Renamed@Brex-Realm"])
+
+			table.remove(wow.editModeLayouts, 1)
+			lib.callbacks.delete("Renamed")
+			assert.is_nil(ns.db.layouts["Renamed@Brex-Realm"])
+			assert.same({ bar = at("RIGHT", 9, 9) }, ns.db.layouts["Main@Other-Realm"])
+		end)
+	end)
 end)
