@@ -31,6 +31,10 @@ UI/Settings.lua
 UI/Minimap.lua
 
 # Modules go here, one subfolder each.
+Modules/Seals/Seals.lua
+# Bar.lua defines the mixin Bar.xml names, so it loads first.
+Modules/Seals/Bar.lua
+Modules/Seals/Bar.xml
 
 # Last: wires the saved variables, settings and modules to the login events.
 Core/Boot.lua

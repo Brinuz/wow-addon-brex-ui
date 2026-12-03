@@ -1,0 +1,122 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\..\..\Blizzard_SharedXML\UI.xsd">
+	<!-- The seal timer, built like the player cast bar (CastingBarFrameBaseTemplate,
+	     208x11): its background, frame, the text box under the bar with the name,
+	     and the pip at the fill's edge; the time in a box to its right. Not
+	     inherited, since that template brings the casting logic and Edit Mode
+	     with it. The fill is tinted per seal (Bar.lua). -->
+	<Frame name="BrexUISealBarTemplate" mixin="BrexUISealBarMixin" virtual="true" enableMouse="true">
+		<Size x="208" y="11"/>
+		<!-- The text box under the bar counts for the mouse too. -->
+		<HitRectInsets left="0" right="0" top="0" bottom="-12"/>
+		<Frames>
+			<!-- The seal's icon, left of the bar, with action button art as in
+			     ActionButtonTemplate (masked icon, slot background, icon frame).
+			     Built at the button's 45px and scaled to the height of the bar and
+			     its text box in Layout. -->
+			<Frame parentKey="IconFrame">
+				<Size x="45" y="45"/>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture parentKey="Icon"/>
+						<MaskTexture parentKey="IconMask" atlas="UI-HUD-ActionBar-IconFrame-Mask" hWrapMode="CLAMPTOBLACKADDITIVE" vWrapMode="CLAMPTOBLACKADDITIVE">
+							<Anchors>
+								<Anchor point="CENTER" relativeKey="$parent.Icon"/>
+							</Anchors>
+							<MaskedTextures>
+								<MaskedTexture childKey="Icon"/>
+							</MaskedTextures>
+						</MaskTexture>
+						<Texture parentKey="SlotBackground" atlas="UI-HUD-ActionBar-IconFrame-Background" setAllPoints="true"/>
+					</Layer>
+					<Layer level="OVERLAY">
+						<Texture parentKey="Border" atlas="UI-HUD-ActionBar-IconFrame">
+							<Size x="46" y="45"/>
+							<Anchors>
+								<Anchor point="TOPLEFT"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+				</Layers>
+			</Frame>
+			<!-- The timer's box, right of the bar: the icon's frame art, empty.
+			     The time itself is TimeLabel on the status bar, so it keeps the
+			     bar's scale; placed and sized with the icon in Layout. -->
+			<Frame parentKey="TimeFrame">
+				<Size x="45" y="45"/>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture parentKey="SlotBackground" atlas="UI-HUD-ActionBar-IconFrame-Background" setAllPoints="true"/>
+					</Layer>
+					<Layer level="OVERLAY">
+						<Texture parentKey="Border" atlas="UI-HUD-ActionBar-IconFrame">
+							<Size x="46" y="45"/>
+							<Anchors>
+								<Anchor point="TOPLEFT"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+				</Layers>
+			</Frame>
+			<StatusBar parentKey="StatusBar" minValue="0" maxValue="1" defaultValue="0" setAllPoints="true">
+				<Layers>
+					<Layer level="BACKGROUND" textureSubLevel="0">
+						<Texture parentKey="TextBorder" atlas="ui-castingbar-textbox">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="0" y="0"/>
+								<Anchor point="BOTTOMRIGHT" x="0" y="-12"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+					<Layer level="BACKGROUND" textureSubLevel="2">
+						<Texture parentKey="Background" atlas="ui-castingbar-background">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="-1" y="1"/>
+								<Anchor point="BOTTOMRIGHT" x="1" y="-1"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+					<Layer level="ARTWORK" textureSubLevel="4">
+						<Texture parentKey="Border" atlas="ui-castingbar-frame">
+							<Anchors>
+								<Anchor point="TOPLEFT" x="-2" y="2"/>
+								<Anchor point="BOTTOMRIGHT" x="2" y="-2"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+					<Layer level="OVERLAY" textureSubLevel="1">
+						<FontString parentKey="TypeLabel" inherits="GameFontHighlightSmall">
+							<Size x="185" y="16"/>
+							<Anchors>
+								<Anchor point="TOP" x="0" y="-10"/>
+							</Anchors>
+						</FontString>
+						<!-- Centered in the timer's box. -->
+						<FontString parentKey="TimeLabel" inherits="GameFontHighlightSmall" justifyH="CENTER">
+							<Anchors>
+								<Anchor point="CENTER" relativeKey="$parent.$parent.TimeFrame" relativePoint="CENTER" x="0" y="0"/>
+							</Anchors>
+						</FontString>
+					</Layer>
+					<Layer level="OVERLAY" textureSubLevel="2">
+						<!-- Anchored, or it would stretch over the whole bar; moved to
+						     the fill's edge in Bar.lua. -->
+						<Texture parentKey="Pip" atlas="ui-castingbar-pip">
+							<Size x="8" y="20"/>
+							<Anchors>
+								<Anchor point="CENTER" relativePoint="LEFT" x="0" y="0"/>
+							</Anchors>
+						</Texture>
+					</Layer>
+				</Layers>
+			</StatusBar>
+		</Frames>
+		<Scripts>
+			<OnLoad method="OnLoad"/>
+			<OnUpdate method="OnUpdate"/>
+			<OnEnter method="OnEnter"/>
+			<OnLeave method="OnLeave"/>
+			<OnMouseUp method="OnMouseUp"/>
+		</Scripts>
+	</Frame>
+</Ui>

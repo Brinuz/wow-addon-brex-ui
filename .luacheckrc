@@ -11,6 +11,8 @@ globals = {
 	"BrexUI_OnAddonCompartmentClick",
 	"BrexUI_RunTests",
 	"BrexUIMinimapButton",
+	"BrexUISealBar",
+	"BrexUISealBarMixin",
 	"SLASH_BRUI1",
 	"SlashCmdList",
 	"StaticPopupDialogs",
