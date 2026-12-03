@@ -7,6 +7,7 @@
 ## Version: 0.1.0
 ## SavedVariables: BrexUIDB, BrexUILog
 ## X-License: GPL-3.0-or-later
+## AddonCompartmentFunc: BrexUI_OnAddonCompartmentClick
 
 Core/Namespace.lua
 Shared/Secret.lua
@@ -25,3 +26,11 @@ Shared/Preview.lua
 Libs/LibEditMode/namespaced.lua
 Libs/LibEditMode/embed.xml
 Shared/EditMode.lua
+
+UI/Settings.lua
+UI/Minimap.lua
+
+# Modules go here, one subfolder each.
+
+# Last: wires the saved variables, settings and modules to the login events.
+Core/Boot.lua
