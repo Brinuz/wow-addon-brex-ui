@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Brex UI Tests
+## Notes: Dev only: in-game checks for Brex UI. Run them with /bui test.
+## Author: brinuz
+## Version: 0.1.0
+## LoadOnDemand: 1
+## Dependencies: BrexUI
+## X-License: GPL-3.0-or-later
+
+Runner.lua
+Core_spec.lua
