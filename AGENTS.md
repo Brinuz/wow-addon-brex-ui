@@ -8,8 +8,8 @@ Brex UI is one addon that will hold Brex's three addons as modules:
 
 | Phase | Module id | From |
 | --- | --- | --- |
-| 0 | (none) | The shell: core, shared services, settings, `/bui`, log, Edit Mode, minimap button, tests |
-| 1 | `seals` | My Auras (`wow-addon-my-auras`): the seal bar |
+| 0 (shipped) | (none) | The shell: core, shared services, settings, `/bui`, log, Edit Mode, minimap button, tests |
+| 1 (shipped) | `seals` | My Auras (`wow-addon-my-auras`): the seal bar |
 | 2 | `buffs` | Buff Reminder |
 | 3 | `rolls` | Let It Roll (`wow-addon-let-it-roll`) |
 
@@ -45,7 +45,7 @@ scripts/           test.sh, link.sh, pre-commit, make-icon.py
 local _, ns = ...
 local M = ns:NewModule("seals", {
 	title = "Seal Timer",                    -- settings page and help
-	defaults = { bar = true },               -- filled into M.db
+	defaults = { missing = true },           -- filled into M.db
 	actions = {                              -- /bui seals <action> [args]
 		preview = { help = "Toggle the preview", menu = true, fn = function(M, args) ns.Preview:Toggle(M) end },
 	},
@@ -57,7 +57,11 @@ function M:Snapshot(add) add("seal %s", name) end -- lines for /bui mark and /bu
 function M:SetPreview(shown) end                  -- optional, see Preview below
 ```
 
+`BrexUI/Modules/Seals/` is the working example: events, settings, actions, preview, snapshot, and a frame placed through Edit Mode.
+
 - `M.db` is `BrexUIDB.modules[id]`, with the defaults and `enabled` filled in.
+- A module's other files get it with `ns.Modules:Get(id)`; that's for its own files only.
+- Create frames in `OnEnable`, from virtual XML templates, so a module that's off costs nothing.
 - `M:Log(fmt, ...)` writes a log line tagged `[id]`.
 - `M:On(event, fn[, unit])` registers an event; only from `OnEnable` on.
 - Every hook and action runs through `ns:Safe`, so one module's error never stops another.
@@ -75,7 +79,7 @@ function M:SetPreview(shown) end                  -- optional, see Preview below
 | Protected work | `ns:RunOutOfCombat(fn)`: runs now, or after `PLAYER_REGEN_ENABLED` |
 | Bursts of events | `local update = ns.Debounce(0.1, fn)`, then call `update()` |
 | Sample data to place or try a frame | `M:SetPreview(shown)`, called on `ns.Preview:Toggle(M)` and while Edit Mode is open |
-| A movable frame | `ns.EditMode:Register(frame, frameKey, { point = "CENTER", x = 0, y = 0 }, name, settings?)`: positions per Edit Mode layout in `BrexUIDB.layouts` |
+| A movable frame | `ns.EditMode:Register(frame, frameKey, { point = "CENTER", x = 0, y = 0 }, name, settings?)`: positions per Edit Mode layout in `BrexUIDB.layouts` (Character layouts keyed `name@character-realm`); `ns.EditMode:Reset(frameKey)` puts it back at its default. Register a frame that spans everything the player sees, kept at scale 1. |
 | Chat output | `ns:Print(msg)` |
 
 Modules use `ns.EditMode`, never `ns.LibEditMode`, so the library can be replaced in one file.

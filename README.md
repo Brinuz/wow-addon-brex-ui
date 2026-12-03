@@ -2,7 +2,7 @@
 
 One UI suite addon for **World of Warcraft: Forever**: one folder, one settings page and one `/bui` command, with each feature as a module you turn on or off. Built entirely from Blizzard's own UI.
 
-The modules are on their way: the seal bar (from My Auras), Buff Reminder and Let It Roll. This version is the shell they plug into.
+Modules: the **Seal Timer** (from My Auras). Buff Reminder and Let It Roll are on their way.
 
 ## Features
 
@@ -10,6 +10,18 @@ The modules are on their way: the seal bar (from My Auras), Buff Reminder and Le
 - **Log** (off by default): what the addon does and its errors, kept to the last 1000 lines, to attach to a bug report.
 - **Minimap button**: left-click for module actions, right-click for settings, drag to move it around the minimap.
 - **Edit Mode**: module frames are placed through Blizzard's Edit Mode, with a position per layout.
+
+## Seal Timer
+
+A cast-bar style bar for your active paladin seal: its icon, name, a bar draining in the seal's colour, and the time left (red for the last 5 seconds). It matches the player cast bar's size and scale.
+
+- **In combat**, when the game hides your buffs, the bar keeps counting from the Cooldown Manager (if the seal is a tracked buff or bar there) or from when the seal was last seen or cast. Hover the bar to see where its timer comes from.
+- **"No seal"** shows in red in combat when no seal is on. Turn it off under **Options → AddOns → Brex UI → Seal Timer**.
+- **Edit Mode** places the bar, with a position per layout; the preview seals show while Edit Mode is open. `/bui seals reset` puts it back at its default spot.
+- `/bui seals preview` runs each seal on the bar in turn, also from the minimap button's menu.
+- With logging on, **shift-right-click** the bar to note the moment in the log, with a snapshot of the seal state.
+
+Only paladins see the bar outside the preview and Edit Mode.
 
 ## Install
 
@@ -43,6 +55,8 @@ The AddOns menu by the minimap also opens the settings.
 - See [AGENTS.md](AGENTS.md) for how the addon is put together.
 
 ## Credits
+
+The Seal Timer started as My Auras (`wow-addon-my-auras`).
 
 Edit Mode support uses [LibEditMode](https://github.com/p3lim-wow/LibEditMode) by p3lim, vendored unmodified in `BrexUI/Libs/LibEditMode` (commit `adfa353`) under its own licence, `LICENSE.txt` in that folder.
 
