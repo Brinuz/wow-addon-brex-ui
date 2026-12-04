@@ -10,3 +10,4 @@
 Runner.lua
 Core_spec.lua
 Seals_spec.lua
+Buffs_spec.lua
