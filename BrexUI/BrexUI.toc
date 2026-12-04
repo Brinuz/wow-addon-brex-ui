@@ -36,6 +36,13 @@ Modules/Seals/Seals.lua
 # Bar.lua defines the mixin Bar.xml names, so it loads first.
 Modules/Seals/Bar.lua
 Modules/Seals/Bar.xml
+Modules/Buffs/Buffs.lua
+Modules/Buffs/Data.lua
+Modules/Buffs/Watch.lua
+# Row.lua and Party.lua define the mixins Row.xml names, so they load first.
+Modules/Buffs/Row.lua
+Modules/Buffs/Party.lua
+Modules/Buffs/Row.xml
 
 # Last: wires the saved variables, settings and modules to the login events.
 Core/Boot.lua
