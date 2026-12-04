@@ -10,7 +10,7 @@ Brex UI is one addon that will hold Brex's three addons as modules:
 | --- | --- | --- |
 | 0 (shipped) | (none) | The shell: core, shared services, settings, `/bui`, log, Edit Mode, minimap button, tests |
 | 1 (shipped) | `seals` | My Auras (`wow-addon-my-auras`): the seal bar |
-| 2 | `buffs` | Buff Reminder |
+| 2 (shipped) | `buffs` | Buff Reminder (`wow-addon-buff-reminder`) |
 | 3 | `rolls` | Let It Roll (`wow-addon-let-it-roll`) |
 
 The old addons' saved data is not imported. While one of them is still enabled, login prints a warning.
@@ -76,7 +76,8 @@ function M:SetPreview(shown) end                  -- optional, see Preview below
 | Need | Use |
 | --- | --- |
 | Data from events, auras or chat that may be secret | `ns.Plain(v)` (nil when secret), `ns.IsSecret(v)` |
-| Protected work | `ns:RunOutOfCombat(fn)`: runs now, or after `PLAYER_REGEN_ENABLED` |
+| Whether an aura seen before is still on, while the game hides auras | `ns.Auras.StillOn(unit, instanceID)`: true, false, or nil when the game won't say |
+| Protected work | `ns:RunOutOfCombat(fn)`: runs now, or after `PLAYER_REGEN_ENABLED`. `Modules/Buffs/` is the example with secure buttons: laid out out of combat, or synchronously in the `PLAYER_REGEN_DISABLED` handler, faded in combat |
 | Bursts of events | `local update = ns.Debounce(0.1, fn)`, then call `update()` |
 | Sample data to place or try a frame | `M:SetPreview(shown)`, called on `ns.Preview:Toggle(M)` and while Edit Mode is open |
 | A movable frame | `ns.EditMode:Register(frame, frameKey, { point = "CENTER", x = 0, y = 0 }, name, settings?)`: positions per Edit Mode layout in `BrexUIDB.layouts` (Character layouts keyed `name@character-realm`); `ns.EditMode:Reset(frameKey)` puts it back at its default. Register a frame that spans everything the player sees, kept at scale 1. |

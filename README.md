@@ -2,7 +2,7 @@
 
 One UI suite addon for **World of Warcraft: Forever**: one folder, one settings page and one `/bui` command, with each feature as a module you turn on or off. Built entirely from Blizzard's own UI.
 
-Modules: the **Seal Timer** (from My Auras). Buff Reminder and Let It Roll are on their way.
+Modules: the **Seal Timer** (from My Auras) and **Buff Reminder**. Let It Roll is on its way.
 
 ## Features
 
@@ -22,6 +22,42 @@ A cast-bar style bar for your active paladin seal: its icon, name, a bar drainin
 - With logging on, **shift-right-click** the bar to note the moment in the log, with a snapshot of the seal state.
 
 Only paladins see the bar outside the preview and Edit Mode.
+
+## Buff Reminder
+
+Warns when your class buffs are missing or expire, with a row of the missing ones to click and cast.
+
+- A raid-warning message and sound when a watched buff falls off ("Arcane Intellect expired"). Nothing warns while dead or on a flight path.
+- **The row** of missing buffs: out of combat click one to cast it (highest rank). In combat the buffs set to warn in combat stay in the row, faded while they're on, still clickable.
+- Groups count as one buff (any armor, aspect, blessing or aura; Arcane Brilliance counts as Arcane Intellect), and recast the one you used last.
+- Shaman weapon imbues, rogue poisons, and sharpening stones, weightstones and oils while you carry one; clicking applies the one you used last. Fishing poles are left alone.
+- Find Herbs / Find Minerals: warns when that tracking is off.
+- **Per buff, per class**: warn out of combat, in combat, always, or never, under **Options → AddOns → Brex UI → Buff Reminder → <class>**. Your class's page comes first.
+- **Party frames**: icons beside each raid-style party frame for the buffs you can give that member and it lacks; click one to cast it on them. Faded while out of range; out of combat only, since in combat the game hides other players' buffs. Paladins choose the blessing each class gets (Might for warriors, rogues and hunters, Wisdom for the rest, by default).
+- **Edit Mode** places the row, with a position per layout. The row keeps the anchor nearest the screen edge: placed near the middle it stays centred as buttons come and go, near an edge it grows away from it. `/bui buffs reset` puts it back at its default spot.
+- `/bui buffs preview` shows every buff of your class in the row and on the party frames (open Edit Mode to see the party frames without a party). Also in the minimap button's menu.
+- With logging on, **shift-right-click** a row button to note the moment in the log, with a snapshot.
+
+| Class | On party frames |
+| --- | --- |
+| Paladin | The blessing chosen for the member's class |
+| Priest | Power Word: Fortitude, Divine Spirit (mana users), Shadow Protection (off by default) |
+| Druid | Mark of the Wild, Thorns (off by default) |
+| Mage | Arcane Intellect (mana users) |
+
+| Class | Buffs |
+| --- | --- |
+| Warrior | Battle Shout (in combat) |
+| Paladin | Blessing, Aura, Righteous Fury (off by default) |
+| Priest | Power Word: Fortitude, Inner Fire, Divine Spirit, Shadow Protection (off), Shadowform (off) |
+| Shaman | Lightning Shield, weapon imbue |
+| Druid | Mark of the Wild, Thorns, Omen of Clarity |
+| Rogue | Poisons (from level 20) |
+| Mage | Arcane Intellect, Armor, Dampen / Amplify Magic (off) |
+| Warlock | Demon Armor / Demon Skin, Soul Link |
+| Hunter | Aspect, Trueshot Aura |
+| Any (items) | Sharpening stone, weightstone or oil, while you carry one (out of combat) |
+| Any (professions) | Find Herbs / Find Minerals, if you know either (out of combat) |
 
 ## Install
 
@@ -56,7 +92,7 @@ The AddOns menu by the minimap also opens the settings.
 
 ## Credits
 
-The Seal Timer started as My Auras (`wow-addon-my-auras`).
+The Seal Timer started as My Auras (`wow-addon-my-auras`), and Buff Reminder as its own addon (`wow-addon-buff-reminder`).
 
 Edit Mode support uses [LibEditMode](https://github.com/p3lim-wow/LibEditMode) by p3lim, vendored unmodified in `BrexUI/Libs/LibEditMode` (commit `adfa353`) under its own licence, `LICENSE.txt` in that folder.
 
