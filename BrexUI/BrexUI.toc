@@ -43,6 +43,14 @@ Modules/Buffs/Watch.lua
 Modules/Buffs/Row.lua
 Modules/Buffs/Party.lua
 Modules/Buffs/Row.xml
+Modules/Rolls/Rolls.lua
+Modules/Rolls/Chat.lua
+Modules/Rolls/Usability.lua
+Modules/Rolls/Data.lua
+Modules/Rolls/Preview.lua
+# Window.lua defines the mixins Window.xml names, so it loads first.
+Modules/Rolls/Window.lua
+Modules/Rolls/Window.xml
 
 # Last: wires the saved variables, settings and modules to the login events.
 Core/Boot.lua
