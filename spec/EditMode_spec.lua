@@ -26,6 +26,9 @@ local function FakeFrame()
 	function frame:SetClampedToScreen(clamped)
 		self.clamped = clamped
 	end
+	function frame:IsProtected()
+		return self.protected or false
+	end
 	return frame
 end
 
@@ -36,6 +39,7 @@ describe("Edit Mode wrapper", function()
 	before_each(function()
 		lib = FakeLibEditMode()
 		local files = { unpack(wow.CORE) }
+		table.insert(files, "Shared/Combat.lua")
 		table.insert(files, "Shared/EditMode.lua")
 		ns = wow.load(files, { LibEditMode = lib })
 		ns.DB:Load()
@@ -142,6 +146,30 @@ describe("Edit Mode wrapper", function()
 
 		assert.equal("Modern", key)
 		assert.same(at("TOP", 5, -5), saved)
+	end)
+
+	it("moves a plain frame in combat at once", function()
+		ns.db.layouts.Classic = { bar = at("RIGHT", 1, 2) }
+		ns.EditMode:Register(frame, "bar", DEFAULT, "Bar")
+		wow.inCombat = true
+
+		lib.callbacks.layout("Classic")
+
+		assert.same(at("RIGHT", 1, 2), frame.point)
+	end)
+
+	it("waits for the end of combat to move a protected frame", function()
+		ns.db.layouts.Classic = { bar = at("RIGHT", 1, 2) }
+		frame.protected = true
+		ns.EditMode:Register(frame, "bar", DEFAULT, "Bar")
+		wow.inCombat = true
+
+		lib.callbacks.layout("Classic")
+		assert.same(DEFAULT, frame.point)
+
+		wow.inCombat = false
+		wow.fire("PLAYER_REGEN_ENABLED")
+		assert.same(at("RIGHT", 1, 2), frame.point)
 	end)
 
 	describe("Character layouts", function()

@@ -15,7 +15,7 @@ local SPELLS = {
 
 local RIGHTEOUSNESS, LIGHT, JUDGEMENT, UNLISTED_RANK = 20154, 20165, 20271, 99999
 
-local SEALS = { "Shared/Timer.lua", "Shared/Preview.lua", "Modules/Seals/Seals.lua", "Modules/Seals/Bar.lua" }
+local SEALS = { "Shared/Timer.lua", "Shared/Auras.lua", "Shared/Preview.lua", "Modules/Seals/Seals.lua", "Modules/Seals/Bar.lua" }
 
 describe("seals", function()
 	local ns, M, auras, cdmAuras, secrets, instances

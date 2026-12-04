@@ -154,6 +154,7 @@ function wow.reset()
 		table.insert(wow.popups, which)
 	end
 	_G.SlashCmdList = {}
+	_G.C_Secrets = nil
 	wow.inCombat = false
 	_G.InCombatLockdown = function()
 		return wow.inCombat

@@ -27,11 +27,19 @@ local function Saved(frameKey, layoutName)
 	return layout and layout[frameKey]
 end
 
+-- A protected frame (the buff row, through its secure buttons) can't move in combat.
 local function Place(frameKey, layoutName)
 	local entry = registered[frameKey]
 	local position = Saved(frameKey, layoutName) or entry.default
-	entry.frame:ClearAllPoints()
-	entry.frame:SetPoint(position.point, position.x, position.y)
+	local function Move()
+		entry.frame:ClearAllPoints()
+		entry.frame:SetPoint(position.point, position.x, position.y)
+	end
+	if entry.frame:IsProtected() then
+		ns:RunOutOfCombat(Move)
+	else
+		Move()
+	end
 end
 
 -- defaultPoint is { point = "CENTER", x = 0, y = 0 }; settings are LibEditMode setting objects for the frame's dialog.

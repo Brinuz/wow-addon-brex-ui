@@ -240,29 +240,13 @@ local function FromAuras()
 	end
 end
 
--- Whether the aura with this instance ID is still on; nil when the game
--- won't say (in boss fights asking can be an error, not a nil).
-local function StillOn(instanceID)
-	if C_Secrets and C_Secrets.ShouldUnitAuraInstanceBeSecret then
-		local ok, secret = pcall(C_Secrets.ShouldUnitAuraInstanceBeSecret, "player", instanceID)
-		if not ok or secret then
-			return nil
-		end
-	end
-	local ok, aura = pcall(C_UnitAuras.GetAuraDataByAuraInstanceID, "player", instanceID)
-	if not ok or IsSecret(aura) then
-		return nil
-	end
-	return aura ~= nil
-end
-
 -- 3. The last seal seen, counted down.
 local function FromLast()
 	if not last or (last.expires ~= 0 and GetTime() >= last.expires) then
 		last = nil
 		return nil
 	end
-	local on = last.instanceID and StillOn(last.instanceID)
+	local on = last.instanceID and ns.Auras.StillOn("player", last.instanceID)
 	if on == false then
 		last = nil
 		return nil

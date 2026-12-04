@@ -21,6 +21,7 @@ Core/OldAddons.lua
 
 Shared/Combat.lua
 Shared/Timer.lua
+Shared/Auras.lua
 Shared/Preview.lua
 # LibEditMode loads into ns.LibEditMode, without LibStub.
 Libs/LibEditMode/namespaced.lua
