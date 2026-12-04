@@ -11,7 +11,7 @@ Brex UI is one addon that will hold Brex's three addons as modules:
 | 0 (shipped) | (none) | The shell: core, shared services, settings, `/bui`, log, Edit Mode, minimap button, tests |
 | 1 (shipped) | `seals` | My Auras (`wow-addon-my-auras`): the seal bar |
 | 2 (shipped) | `buffs` | Buff Reminder (`wow-addon-buff-reminder`) |
-| 3 | `rolls` | Let It Roll (`wow-addon-let-it-roll`) |
+| 3 (shipped) | `rolls` | Let It Roll (`wow-addon-let-it-roll`) |
 
 The old addons' saved data is not imported. While one of them is still enabled, login prints a warning.
 
@@ -46,6 +46,7 @@ local _, ns = ...
 local M = ns:NewModule("seals", {
 	title = "Seal Timer",                    -- settings page and help
 	defaults = { missing = true },           -- filled into M.db
+	default = nil,                           -- optional: the action /bui seals runs with no action
 	actions = {                              -- /bui seals <action> [args]
 		preview = { help = "Toggle the preview", menu = true, fn = function(M, args) ns.Preview:Toggle(M) end },
 	},
@@ -79,7 +80,7 @@ function M:SetPreview(shown) end                  -- optional, see Preview below
 | Whether an aura seen before is still on, while the game hides auras | `ns.Auras.StillOn(unit, instanceID)`: true, false, or nil when the game won't say |
 | Protected work | `ns:RunOutOfCombat(fn)`: runs now, or after `PLAYER_REGEN_ENABLED`. `Modules/Buffs/` is the example with secure buttons: laid out out of combat, or synchronously in the `PLAYER_REGEN_DISABLED` handler, faded in combat |
 | Bursts of events | `local update = ns.Debounce(0.1, fn)`, then call `update()` |
-| Sample data to place or try a frame | `M:SetPreview(shown)`, called on `ns.Preview:Toggle(M)` and while Edit Mode is open |
+| Sample data to place or try a frame | `M:SetPreview(shown)`, called on `ns.Preview:Toggle(M)` and while Edit Mode is open. It's for frames placed in Edit Mode: a window with its own preview (Let It Roll's) keeps it inside the module |
 | A movable frame | `ns.EditMode:Register(frame, frameKey, { point = "CENTER", x = 0, y = 0 }, name, settings?)`: positions per Edit Mode layout in `BrexUIDB.layouts` (Character layouts keyed `name@character-realm`); `ns.EditMode:Reset(frameKey)` puts it back at its default. Register a frame that spans everything the player sees, kept at scale 1. |
 | Chat output | `ns:Print(msg)` |
 

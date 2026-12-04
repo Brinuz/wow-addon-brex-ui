@@ -2,7 +2,7 @@
 
 One UI suite addon for **World of Warcraft: Forever**: one folder, one settings page and one `/bui` command, with each feature as a module you turn on or off. Built entirely from Blizzard's own UI.
 
-Modules: the **Seal Timer** (from My Auras) and **Buff Reminder**. Let It Roll is on its way.
+Modules: the **Seal Timer** (from My Auras), **Buff Reminder** and **Let It Roll**.
 
 ## Features
 
@@ -59,6 +59,17 @@ Warns when your class buffs are missing or expire, with a row of the missing one
 | Any (items) | Sharpening stone, weightstone or oil, while you carry one (out of combat) |
 | Any (professions) | Find Herbs / Find Minerals, if you know either (out of combat) |
 
+## Let It Roll
+
+A better Need/Greed window: roll on every item in one place, see each player's pick live, and keep a history of who won.
+
+- **Rolling:** every item up for a roll, with Need/Greed/Pass, a timer, each player's pick as it happens and who is still deciding. A finished roll stays 10 seconds, its timer turned green, to see who won.
+- **History:** the winner, roll type and number for every group roll, kept for the newest 100 until you clear it.
+- **Can't-use warning:** an icon when a player Needs an item their class can't use; hover it for why.
+- **Preview:** `/bui rolls preview` runs sample rolls with a made-up group. Nothing is sent or saved; closing the window stops it.
+- It replaces Blizzard's roll popups and opens by itself when a roll starts; both are switches under **Options → AddOns → Brex UI → Let It Roll**.
+- `/bui rolls` opens or closes the window and `/bui rolls history` opens the History tab; all three are in the minimap button's menu. Drag the window to move it and the handle at its bottom to resize it: it keeps both across reloads. Escape closes it.
+
 ## Install
 
 Copy the `BrexUI` folder to `World of Warcraft/_forever_/Interface/AddOns/`. If Let It Roll, Buff Reminder or My Auras are still enabled, Brex UI says so at login: each will be replaced by a module.
@@ -73,6 +84,7 @@ Copy the `BrexUI` folder to `World of Warcraft/_forever_/Interface/AddOns/`. If 
 | `/bui debug` | Print each module's snapshot to chat |
 | `/bui test` | Run the in-game tests (dev only, needs `BrexUI_Tests`) |
 | `/bui <module> <action>` | Run a module's action, e.g. `/bui seals preview` |
+| `/bui rolls` | Open or close the Let It Roll window |
 
 The AddOns menu by the minimap also opens the settings.
 
@@ -92,7 +104,7 @@ The AddOns menu by the minimap also opens the settings.
 
 ## Credits
 
-The Seal Timer started as My Auras (`wow-addon-my-auras`), and Buff Reminder as its own addon (`wow-addon-buff-reminder`).
+The Seal Timer started as My Auras (`wow-addon-my-auras`); Buff Reminder (`wow-addon-buff-reminder`) and Let It Roll (`wow-addon-let-it-roll`) were their own addons.
 
 Edit Mode support uses [LibEditMode](https://github.com/p3lim-wow/LibEditMode) by p3lim, vendored unmodified in `BrexUI/Libs/LibEditMode` (commit `adfa353`) under its own licence, `LICENSE.txt` in that folder.
 
