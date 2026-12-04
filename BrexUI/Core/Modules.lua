@@ -26,8 +26,10 @@ function Modules.Create(id, info)
 		defaults = info.defaults or {},
 		actions = info.actions or {},
 		actionNames = {},
+		default = info.default,
 		enabled = false,
 	}, ModuleMixin)
+	assert(not M.default or M.actions[M.default], "default action not found: " .. tostring(M.default))
 	for name in pairs(M.actions) do
 		table.insert(M.actionNames, name)
 	end

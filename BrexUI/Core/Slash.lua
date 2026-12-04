@@ -42,6 +42,9 @@ function Slash.PrintHelp()
 		print(L.HELP_LINE:format(ns.SLASH, command.name, command.help))
 	end
 	for _, M in ipairs(ns.Modules:List()) do
+		if M.default then
+			print(L.HELP_LINE:format(ns.SLASH, M.id, M.actions[M.default].help))
+		end
 		for _, name in ipairs(M.actionNames) do
 			print(L.HELP_LINE:format(ns.SLASH, M.id .. " " .. name, M.actions[name].help))
 		end
@@ -61,7 +64,10 @@ function Slash.Run(msg)
 	end
 	local M = ns.Modules:Get(command)
 	local actionName, rest = Slash.Split(args)
-	local action = M and M.actions[actionName]
+	if actionName == "" and M then
+		actionName = M.default
+	end
+	local action = M and actionName and M.actions[actionName]
 	if not action then
 		Slash.PrintHelp()
 	elseif not M.enabled then

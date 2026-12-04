@@ -71,6 +71,36 @@ describe("/bui", function()
 		assert.is_nil(received)
 	end)
 
+	it("runs a module's default action when none is given, and lists it in help", function()
+		local toggled = 0
+		ns:NewModule("rolls", {
+			title = "Let It Roll",
+			default = "window",
+			actions = { window = { help = "Open or close the window", fn = function() toggled = toggled + 1 end } },
+		})
+		ns.Modules:Initialize({ modules = {} })
+		ns.Modules:Enable()
+
+		run("rolls")
+		run("help")
+
+		assert.equal(1, toggled)
+		assert.is_truthy(wow.printedText():find("/bui rolls - Open or close the window", 1, true))
+	end)
+
+	it("prints help for a module with no default action and none given", function()
+		run("seals")
+
+		assert.is_nil(received)
+		assert.matches("commands:", wow.printedText())
+	end)
+
+	it("rejects a default action the module doesn't have", function()
+		assert.has_error(function()
+			ns:NewModule("broken", { title = "Broken", default = "nope", actions = {} })
+		end)
+	end)
+
 	it("says a turned-off module is off instead of running its action", function()
 		ns.Modules:Get("seals").enabled = false
 
