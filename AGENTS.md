@@ -12,6 +12,7 @@ Brex UI is one addon that will hold Brex's three addons as modules:
 | 1 (shipped) | `seals` | My Auras (`wow-addon-my-auras`): the seal bar |
 | 2 (shipped) | `buffs` | Buff Reminder (`wow-addon-buff-reminder`) |
 | 3 (shipped) | `rolls` | Let It Roll (`wow-addon-let-it-roll`) |
+| 4 | `buttons` | New: a drawer of the other addons' minimap buttons, opened from the Brex UI button |
 
 The old addons' saved data is not imported. While one of them is still enabled, login prints a warning.
 
@@ -82,6 +83,7 @@ function M:SetPreview(shown) end                  -- optional, see Preview below
 | Bursts of events | `local update = ns.Debounce(0.1, fn)`, then call `update()` |
 | Sample data to place or try a frame | `M:SetPreview(shown)`, called on `ns.Preview:Toggle(M)` and while Edit Mode is open. It's for frames placed in Edit Mode: a window with its own preview (Let It Roll's) keeps it inside the module |
 | A movable frame | `ns.EditMode:Register(frame, frameKey, { point = "CENTER", x = 0, y = 0 }, name, settings?)`: positions per Edit Mode layout in `BrexUIDB.layouts` (Character layouts keyed `name@character-realm`); `ns.EditMode:Reset(frameKey)` puts it back at its default. Register a frame that spans everything the player sees, kept at scale 1. |
+| Left-click on the Brex UI minimap button | `ns.Minimap:SetLeftClick(fn, tooltipLine)`: the actions menu moves to right-click. One module takes it (`Modules/Buttons/`) |
 | Chat output | `ns:Print(msg)` |
 
 Modules use `ns.EditMode`, never `ns.LibEditMode`, so the library can be replaced in one file.
@@ -135,6 +137,7 @@ Globals are limited to: `BrexUIDB`, `BrexUILog`, `SLASH_BRUI1`, `SlashCmdList.BR
 
 - Commit per commit straight on `main`; no PRs, no CI, no mise.
 - Develop with the addon symlinked (`scripts/link.sh`), `/console scriptErrors 1`, and `/reload` after each change.
+- The game loads one `BrexUI` link. Working in a worktree, run that worktree's `scripts/link.sh --dev` before handing work over for in-game testing, and say where the links point; `scripts/link.sh --dev` from the main checkout switches back.
 
 ## Don't add
 

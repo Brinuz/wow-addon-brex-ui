@@ -2,13 +2,13 @@
 
 One UI suite addon for **World of Warcraft: Forever**: one folder, one settings page and one `/bui` command, with each feature as a module you turn on or off. Built entirely from Blizzard's own UI.
 
-Modules: the **Seal Timer** (from My Auras), **Buff Reminder** and **Let It Roll**.
+Modules: the **Seal Timer** (from My Auras), **Buff Reminder**, **Let It Roll** and **Minimap Buttons**.
 
 ## Features
 
 - **Settings** under **Options → AddOns → Brex UI**: logging, the minimap button and a switch per module, with a page for each module beneath it. Turning a module on or off asks for a reload.
 - **Log** (off by default): what the addon does and its errors, kept to the last 1000 lines, to attach to a bug report.
-- **Minimap button**: left-click for module actions, right-click for settings, drag to move it around the minimap.
+- **Minimap button**: left-click for module actions, right-click for settings, drag to move it around the minimap. With Minimap Buttons on, left-click opens its drawer and right-click lists the module actions and settings.
 - **Edit Mode**: module frames are placed through Blizzard's Edit Mode, with a position per layout.
 
 ## Seal Timer
@@ -70,6 +70,15 @@ A better Need/Greed window: roll on every item in one place, see each player's p
 - It replaces Blizzard's roll popups and opens by itself when a roll starts; both are switches under **Options → AddOns → Brex UI → Let It Roll**.
 - `/bui rolls` opens or closes the window and `/bui rolls history` opens the History tab; all three are in the minimap button's menu. Drag the window to move it and the handle at its bottom to resize it: it keeps both across reloads. Escape closes it.
 
+## Minimap Buttons
+
+Gathers the other addons' minimap buttons into a drawer that the Brex UI minimap button opens, like HidingBar's bar on a minimap button.
+
+- **Left-click** the Brex UI button to open or close the drawer; right-click lists the module actions and settings. `/bui buttons` opens it too. It closes a moment after the mouse leaves it, or with Escape.
+- It takes LibDBIcon buttons and any other named, clickable, button-shaped frame on the minimap. Blizzard's own buttons (calendar, tracking, mail, the AddOns menu), protected frames and numbered map pins stay where they are. An addon that hides its button leaves no gap.
+- **Per button**: untick one under **Options → AddOns → Brex UI → Minimap Buttons** to leave it on the minimap. Buttons are listed there once the drawer has seen them, after a reload; changes take effect on reload.
+- Turn off HidingBar or other button collectors: two addons holding the same buttons fight over them.
+
 ## Install
 
 Copy the `BrexUI` folder to `World of Warcraft/_forever_/Interface/AddOns/`. If Let It Roll, Buff Reminder or My Auras are still enabled, Brex UI says so at login: each will be replaced by a module.
@@ -85,6 +94,7 @@ Copy the `BrexUI` folder to `World of Warcraft/_forever_/Interface/AddOns/`. If 
 | `/bui test` | Run the in-game tests (dev only, needs `BrexUI_Tests`) |
 | `/bui <module> <action>` | Run a module's action, e.g. `/bui seals preview` |
 | `/bui rolls` | Open or close the Let It Roll window |
+| `/bui buttons` | Open or close the minimap button drawer |
 
 The AddOns menu by the minimap also opens the settings.
 
