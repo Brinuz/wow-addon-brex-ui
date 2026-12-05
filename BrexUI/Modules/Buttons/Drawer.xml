@@ -1,0 +1,20 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\..\..\Blizzard_SharedXML\UI.xsd">
+	<!-- A tooltip's backdrop, drawn on the drawer itself (NineSlice uses the parent's level), so
+	     LibDBIcon buttons, fixed at MEDIUM level 8, sit above it. -->
+	<Frame name="BrexUIButtonDrawerTemplate" inherits="TooltipBackdropTemplate" mixin="BrexUIButtonDrawerMixin"
+		frameStrata="MEDIUM" frameLevel="2" clampedToScreen="true" hidden="true" virtual="true">
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString parentKey="Empty" inherits="GameFontNormal" hidden="true">
+					<Anchors>
+						<Anchor point="CENTER"/>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>
+		<Scripts>
+			<OnShow method="OnShow"/>
+			<OnUpdate method="OnUpdate"/>
+		</Scripts>
+	</Frame>
+</Ui>

@@ -51,6 +51,11 @@ Modules/Rolls/Preview.lua
 # Window.lua defines the mixins Window.xml names, so it loads first.
 Modules/Rolls/Window.lua
 Modules/Rolls/Window.xml
+Modules/Buttons/Buttons.lua
+Modules/Buttons/Collect.lua
+# Drawer.lua defines the mixin Drawer.xml names, so it loads first.
+Modules/Buttons/Drawer.lua
+Modules/Buttons/Drawer.xml
 
 # Last: wires the saved variables, settings and modules to the login events.
 Core/Boot.lua

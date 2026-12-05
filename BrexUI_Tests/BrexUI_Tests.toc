@@ -12,3 +12,4 @@ Core_spec.lua
 Seals_spec.lua
 Buffs_spec.lua
 Rolls_spec.lua
+Buttons_spec.lua

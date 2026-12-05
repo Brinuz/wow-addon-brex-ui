@@ -11,6 +11,8 @@ globals = {
 	"BrexUI_OnAddonCompartmentClick",
 	"BrexUI_RunTests",
 	"BrexUIBuffButtonMixin",
+	"BrexUIButtonDrawer",
+	"BrexUIButtonDrawerMixin",
 	"BrexUIBuffPartyButtonMixin",
 	"BrexUIBuffRow",
 	"BrexUIBuffRowMixin",
