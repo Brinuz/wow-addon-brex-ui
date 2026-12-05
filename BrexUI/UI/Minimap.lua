@@ -96,12 +96,27 @@ local function MenuItems()
 	return items
 end
 
-local function OnClick(self, mouseButton)
-	local items = MenuItems()
-	if mouseButton == "RightButton" or #items == 0 then
-		ns:OpenSettings()
-		return
+-- A module that took left-click: { fn = fn(button), tooltip = line }.
+local leftClick
+
+function ns.Minimap:SetLeftClick(fn, tooltip)
+	leftClick = { fn = fn, tooltip = tooltip }
+end
+
+function ns.Minimap.ClickAction(mouseButton, moduleTookLeftClick, hasActions)
+	if mouseButton == "LeftButton" then
+		if moduleTookLeftClick then
+			return "module"
+		end
+		return hasActions and "menu" or "settings"
 	end
+	if moduleTookLeftClick and hasActions then
+		return "menu"
+	end
+	return "settings"
+end
+
+local function OpenMenu(self, items)
 	MenuUtil.CreateContextMenu(self, function(_, root)
 		root:CreateTitle(ns.TITLE)
 		for _, item in ipairs(items) do
@@ -115,14 +130,32 @@ local function OnClick(self, mouseButton)
 	end)
 end
 
+local function OnClick(self, mouseButton)
+	local items = MenuItems()
+	local action = ns.Minimap.ClickAction(mouseButton, leftClick ~= nil, #items > 0)
+	if action == "module" then
+		ns:Safe(leftClick.fn, self)
+	elseif action == "menu" then
+		OpenMenu(self, items)
+	else
+		ns:OpenSettings()
+	end
+end
+
 local function OnEnter(self)
 	if self.dragging then
 		return
 	end
+	local hasActions = #MenuItems() > 0
 	GameTooltip:SetOwner(self, "ANCHOR_LEFT")
 	GameTooltip_SetTitle(GameTooltip, ns.TITLE)
-	GameTooltip_AddNormalLine(GameTooltip, #MenuItems() > 0 and L.MINIMAP_LEFT_CLICK_MENU or L.MINIMAP_LEFT_CLICK_SETTINGS)
-	GameTooltip_AddNormalLine(GameTooltip, L.MINIMAP_RIGHT_CLICK)
+	if leftClick then
+		GameTooltip_AddNormalLine(GameTooltip, leftClick.tooltip)
+		GameTooltip_AddNormalLine(GameTooltip, hasActions and L.MINIMAP_RIGHT_CLICK_MENU or L.MINIMAP_RIGHT_CLICK)
+	else
+		GameTooltip_AddNormalLine(GameTooltip, hasActions and L.MINIMAP_LEFT_CLICK_MENU or L.MINIMAP_LEFT_CLICK_SETTINGS)
+		GameTooltip_AddNormalLine(GameTooltip, L.MINIMAP_RIGHT_CLICK)
+	end
 	GameTooltip_AddNormalLine(GameTooltip, L.MINIMAP_DRAG)
 	GameTooltip:Show()
 end

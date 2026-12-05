@@ -8,7 +8,7 @@ ns.L = {
 	LOG = "Enable logging",
 	LOG_TOOLTIP = "Keep a log of what the addon does and of its errors, to attach to a bug report. Saved on /reload or logout in WTF/Account/<account>/SavedVariables/BrexUI.lua.",
 	MINIMAP = "Show minimap button",
-	MINIMAP_TOOLTIP = "A button on the minimap's rim. Left-click for module actions, right-click for these settings.",
+	MINIMAP_TOOLTIP = "A button on the minimap's rim, for module actions and these settings.",
 	MODULES = "Modules",
 	MODULE_TOOLTIP = "Turning a module on or off takes effect after a reload.",
 	RELOAD_TO_APPLY = "Reload the interface to turn the module on or off?",
@@ -35,6 +35,7 @@ ns.L = {
 	MINIMAP_LEFT_CLICK_MENU = "Left-click: module actions",
 	MINIMAP_LEFT_CLICK_SETTINGS = "Left-click: settings",
 	MINIMAP_RIGHT_CLICK = "Right-click: settings",
+	MINIMAP_RIGHT_CLICK_MENU = "Right-click: module actions and settings",
 	MINIMAP_DRAG = "Drag: move around the minimap",
 }
 
